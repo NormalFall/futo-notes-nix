@@ -1,5 +1,5 @@
 {
-  description = "A very basic flake";
+  description = "Flake for the futo-notes packages";
 
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
