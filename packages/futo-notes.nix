@@ -13,6 +13,9 @@
   glibc,
   gtk3,
   webkitgtk_4_1,
+  copyDesktopItems,
+  makeDesktopItem,
+  imagemagick,
 }:
 stdenv.mkDerivation rec {
   pname = "futo-notes";
@@ -39,6 +42,7 @@ stdenv.mkDerivation rec {
     pnpmConfigHook
     rustPlatform.cargoSetupHook
     wrapGAppsHook3
+    copyDesktopItems
 
     pnpm
     nodejs
@@ -46,6 +50,17 @@ stdenv.mkDerivation rec {
     rustc
     pkg-config
     glibc
+  ];
+
+  desktopItems = [
+    (makeDesktopItem {
+      name = "futo-notes-tauri";
+      desktopName = "FUTO Notes";
+      exec = "futo-notes-tauri %F";
+      icon = "futo-notes-tauri";
+      startupWMClass = "futo-notes-tauri";
+      noDisplay = true;
+    })
   ];
 
   buildInputs = [
@@ -59,7 +74,10 @@ stdenv.mkDerivation rec {
   '';
 
   installPhase = ''
-    mkdir -p $out/bin
-    cp target/release/futo-notes-tauri $out/bin/${pname}
+    runHook preInstall
+    install -Dm755 target/release/futo-notes-tauri $out/bin/${pname}
+
+    install -Dm644 $src/assets/images/icon.png $out/share/icons/hicolor/256x256/apps/icon.png
+    runHook postInstall
   '';
 }

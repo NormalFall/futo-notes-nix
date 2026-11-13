@@ -36,5 +36,9 @@ in stdenv.mkDerivation {
   installPhase = ''
     mkdir -p $out/bin
     cp -av usr/bin/futo-notes-tauri $out/bin/${pname}
+
+    mkdir -p $out/usr/share
+    cp -av usr/share/applications $out/usr/share/applications
+    cp -av usr/share/icons $out/usr/share/icons
   '';
 }
