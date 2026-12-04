@@ -19,23 +19,23 @@
 }:
 stdenv.mkDerivation rec {
   pname = "futo-notes";
-  version = "1.9.2";
+  version = "2.0.0";
 
   src = fetchgit {
     url = "https://gitlab.futo.org/futo-notes/futo-notes";
     rev = "refs/tags/v${version}";
-    hash = "sha256-2+3pOefK0BWVunI8QSI1M/3V9161tEjJ+xGXXytE0ko=";
+    hash = "sha256-Dzfg06T2R6Qs1J8O3clPlIqxB5f184I5tJv/i7ft4Xc=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit pname version src pnpm;
     fetcherVersion = 4;
-    hash = "sha256-ZnVwJ5BZ8kxZEp9Jd4LOKr7Ic/qHoJngQtwOUFZkauE=";
+    hash = "sha256-vQVAk2QExu9NsLsgK6D/HHqipJxAhCpvowr94LojzKY=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-LO690k1AESP7DfGyxWebop9WTSmqhQvvCmyyquqIc3s=";
+    hash = "sha256-XoeMa2naAEXbEb8ZOSisdlUBFYRQQbdSeEGH4kM/BlQ=";
   };
 
   nativeBuildInputs = [
