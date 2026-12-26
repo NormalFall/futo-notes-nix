@@ -9,6 +9,8 @@
   nodejs,
   cargo,
   rustc,
+  lld,
+  wasm-bindgen-cli,
   pkg-config,
   glibc,
   gtk3,
@@ -19,23 +21,23 @@
 }:
 stdenv.mkDerivation rec {
   pname = "futo-notes";
-  version = "2.0.0";
+  version = "2.0.9";
 
   src = fetchgit {
     url = "https://gitlab.futo.org/futo-notes/futo-notes";
     rev = "refs/tags/v${version}";
-    hash = "sha256-Dzfg06T2R6Qs1J8O3clPlIqxB5f184I5tJv/i7ft4Xc=";
+    hash = "sha256-6en8Sb4vwY0HqJa6PzRaG0hY5RpRMNSIRt3y9VhxQN0=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit pname version src pnpm;
     fetcherVersion = 4;
-    hash = "sha256-vQVAk2QExu9NsLsgK6D/HHqipJxAhCpvowr94LojzKY=";
+    hash = "sha256-hBNW0s7jUM8P500XCjpkEKAMEypTapHApypO51BY+Jg=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-XoeMa2naAEXbEb8ZOSisdlUBFYRQQbdSeEGH4kM/BlQ=";
+    hash = "sha256-c5WAO468QaRhwRqRFCbY5OMkOdMk5FaNy3AHUm+P4K8=";
   };
 
   nativeBuildInputs = [
@@ -48,6 +50,8 @@ stdenv.mkDerivation rec {
     nodejs
     cargo
     rustc
+    lld
+    wasm-bindgen-cli
     pkg-config
     glibc
     imagemagick
@@ -70,6 +74,11 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  postPatch = ''
+    substituteInPlace scripts/lib/editor-wasm.mjs \
+      --replace-fail "runIn(root, 'rustup', ['target', 'list', '--installed'], true)" "'wasm32-unknown-unknown'"
+  '';
+
   buildInputs = [
     gtk3
     webkitgtk_4_1
@@ -87,7 +96,7 @@ stdenv.mkDerivation rec {
     for size in 16 24 32 48 64 128 256 512; do
       dir=$out/share/icons/hicolor/''${size}x''${size}/apps
       mkdir -p "$dir"
-      magick "$src/assets/images/icon.png" \
+      magick "$src/apps/tauri/src-tauri/icons/128x128@2x.png" \
         -resize ''${size}x''${size} \
         -background none -gravity center \
         -extent ''${size}x''${size} \

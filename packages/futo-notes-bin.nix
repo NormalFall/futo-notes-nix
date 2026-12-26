@@ -11,13 +11,13 @@
 }:
 let
   pname = "futo-notes";
-  version = "2.0.0";
+  version = "2.0.9";
 in stdenv.mkDerivation {
   inherit pname version;
 
   src = fetchurl {
     url = "https://gitlab.futo.org/api/v4/projects/488/packages/generic/futo-notes/v${version}/futo-notes_${version}_amd64.deb";
-    hash = "sha256-Jcb9CV4YPAaAwSbJtxFz5EJ57UNnd9rHgMgfup6JQ3g=";
+    hash = "sha256-4ZjjC1J7X82xkoSKYuezjiE7fyOGEZ85mTIJDCh7aHw=";
   };
 
   nativeBuildInputs = [
